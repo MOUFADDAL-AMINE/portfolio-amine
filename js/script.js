@@ -535,19 +535,65 @@ function initContactForm() {
         submitBtn.innerHTML = `<span>Envoi en cours...</span> <i class='bx bx-loader-alt bx-spin'></i>`;
         submitBtn.disabled = true;
 
-        setTimeout(() => {
-            // Success response
+        const mailtoFallback = () => {
+            const mailtoUrl = `mailto:moufaddalamine26@gmail.com?subject=${encodeURIComponent('[Portfolio Amine] ' + subject)}&body=${encodeURIComponent("Nom: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message)}`;
+            window.location.href = mailtoUrl;
             feedback.className = 'form-feedback success';
-            feedback.innerHTML = `<strong>Merci ${escapeHTML(name)} !</strong> Votre message a bien été envoyé. Amine vous répondra très rapidement sur <em>${escapeHTML(email)}</em>.`;
-            
-            submitBtn.innerHTML = `<span>Message Envoyé !</span> <i class='bx bx-check'></i>`;
-            form.reset();
+            feedback.innerHTML = `Ouverture de votre messagerie pour envoyer votre message directement à Amine...`;
+            submitBtn.innerHTML = `<span>Ouvrir dans Gmail / Mail</span> <i class='bx bx-envelope'></i>`;
+        };
 
+        fetch('https://formsubmit.co/ajax/828f8a3ed920d2a9b523dc37d3e6492f', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+                _subject: `🎯 Nouveau contact Portfolio — ${name} (${subject})`,
+                _template: 'table',
+                _captcha: 'false',
+                _replyto: email,
+                _autoresponse: `Bonjour ${name},\n\nMerci d'avoir pris le temps de me contacter via mon portfolio !\nJ'ai bien reçu votre message concernant : "${subject}".\n\nJe reviendrai vers vous dans les plus brefs délais pour en discuter.\n\nBien cordialement,\nAmine Moufaddal\nDéveloppeur Full-Stack — Casablanca, Maroc\nLinkedIn : https://www.linkedin.com/in/amine-moufaddal-0236a4419/\nGitHub : https://github.com/MOUFADDAL-AMINE`,
+                "Nom complet": name,
+                "Email de contact": email,
+                "Type de projet / Sujet": subject,
+                "Message du visiteur": message,
+                "Date": new Date().toLocaleString('fr-FR', { dateStyle: 'full', timeStyle: 'short' })
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success === 'true' || data.success === true) {
+                feedback.className = 'form-feedback success';
+                feedback.innerHTML = `<strong>Merci ${escapeHTML(name)} !</strong> Votre message a bien été envoyé directement à Amine. Une réponse vous sera envoyée sur <em>${escapeHTML(email)}</em>.`;
+                submitBtn.innerHTML = `<span>Message Envoyé !</span> <i class='bx bx-check'></i>`;
+                form.reset();
+            } else if (data.message && data.message.toLowerCase().includes('activation')) {
+                feedback.className = 'form-feedback success';
+                feedback.innerHTML = `<strong>Presque prêt !</strong> FormSubmit a envoyé un email d'activation à <em>moufaddalamine26@gmail.com</em>. Veuillez cliquer sur le lien dans le <strong>tout dernier email reçu</strong>.<br><br>👉 Ou cliquez ici pour <a href="#" id="direct-mail-link" style="color:var(--accent);text-decoration:underline;font-weight:600;">envoyer directement via votre boîte mail</a>.`;
+                submitBtn.innerHTML = `<span>Vérifiez vos emails</span> <i class='bx bx-envelope'></i>`;
+                
+                const directLink = document.getElementById('direct-mail-link');
+                if (directLink) {
+                    directLink.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        mailtoFallback();
+                    });
+                }
+            } else {
+                mailtoFallback();
+            }
+        })
+        .catch(err => {
+            mailtoFallback();
+        })
+        .finally(() => {
             setTimeout(() => {
                 submitBtn.innerHTML = originalBtnHTML;
                 submitBtn.disabled = false;
-            }, 4000);
-        }, 800);
+            }, 6000);
+        });
     });
 
     function escapeHTML(str) {
