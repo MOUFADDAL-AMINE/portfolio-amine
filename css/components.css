@@ -845,3 +845,23 @@
     border: 1px solid #FF334B;
     color: #FF334B;
 }
+
+/* ══════════════════════════════════════
+   COMPONENTS RESPONSIVE
+   ══════════════════════════════════════ */
+@media (max-width: 991px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .certifications-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-wrapper { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+    .services-grid { grid-template-columns: 1fr !important; }
+    .certifications-grid { grid-template-columns: 1fr !important; }
+    .contact-wrapper { grid-template-columns: 1fr !important; }
+    .form-row { grid-template-columns: 1fr !important; }
+    .service-card { padding: 22px 18px; }
+    .cert-card { padding: 20px 16px; }
+    .contact-info-card,
+    .contact-form-card { padding: 22px 16px; }
+}
