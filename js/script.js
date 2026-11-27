@@ -70,12 +70,14 @@ function initMobileMenu() {
     toggle.addEventListener('click', () => {
         toggle.classList.toggle('active');
         navbar.classList.toggle('active');
+        document.body.style.overflow = navbar.classList.contains('active') ? 'hidden' : '';
     });
 
     links.forEach(link => {
         link.addEventListener('click', () => {
             toggle.classList.remove('active');
             navbar.classList.remove('active');
+            document.body.style.overflow = '';
         });
     });
 }
