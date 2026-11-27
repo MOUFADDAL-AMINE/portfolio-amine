@@ -78,7 +78,7 @@
 
 .code-window:hover {
     border-color: var(--border-hover);
-    box-shadow: 0 0 40px rgba(0, 232, 123, 0.05);
+    box-shadow: 0 0 40px var(--accent-glow);
 }
 
 .code-header {

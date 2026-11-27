@@ -114,7 +114,7 @@ button {
         box-shadow: 0 0 4px var(--accent);
     }
     50% {
-        box-shadow: 0 0 16px var(--accent), 0 0 30px rgba(0, 232, 123, 0.2);
+        box-shadow: 0 0 16px var(--accent), 0 0 30px var(--accent-glow);
     }
 }
 
