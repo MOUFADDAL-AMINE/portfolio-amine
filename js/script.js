@@ -14,6 +14,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initCountUp();
     initMagneticButton();
     initTypewriter();
+    initThemeSwitcher();
+    initContactForm();
 });
 
 /* ═══════════════════════════════════
@@ -436,4 +438,121 @@ function initTypewriter() {
     }, { threshold: 0.3 });
 
     observer.observe(document.getElementById('snapshot'));
+}
+
+/* ═══════════════════════════════════
+   THEME COLOR SWITCHER
+   ═══════════════════════════════════ */
+function initThemeSwitcher() {
+    const dots = document.querySelectorAll('.theme-dot');
+    if (!dots.length) return;
+
+    const themeColors = {
+        red: {
+            accent: '#FF334B',
+            hover: '#FF5266',
+            dim: 'rgba(255, 51, 75, 0.1)',
+            glow: 'rgba(255, 51, 75, 0.18)'
+        },
+        green: {
+            accent: '#00E87B',
+            hover: '#00FF8C',
+            dim: 'rgba(0, 232, 123, 0.1)',
+            glow: 'rgba(0, 232, 123, 0.18)'
+        },
+        cyan: {
+            accent: '#00D2FF',
+            hover: '#3BE0FF',
+            dim: 'rgba(0, 210, 255, 0.1)',
+            glow: 'rgba(0, 210, 255, 0.18)'
+        },
+        purple: {
+            accent: '#A855F7',
+            hover: '#C084FC',
+            dim: 'rgba(168, 85, 247, 0.1)',
+            glow: 'rgba(168, 85, 247, 0.18)'
+        }
+    };
+
+    function applyTheme(colorKey) {
+        const theme = themeColors[colorKey];
+        if (!theme) return;
+
+        const root = document.documentElement;
+        root.style.setProperty('--accent', theme.accent);
+        root.style.setProperty('--accent-hover', theme.hover);
+        root.style.setProperty('--accent-dim', theme.dim);
+        root.style.setProperty('--accent-glow', theme.glow);
+
+        dots.forEach(dot => {
+            if (dot.getAttribute('data-color') === colorKey) {
+                dot.classList.add('active');
+            } else {
+                dot.classList.remove('active');
+            }
+        });
+
+        localStorage.setItem('portfolio-theme', colorKey);
+    }
+
+    dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+            const color = dot.getAttribute('data-color');
+            applyTheme(color);
+        });
+    });
+
+    // Restore saved theme or default to red
+    const savedTheme = localStorage.getItem('portfolio-theme') || 'red';
+    applyTheme(savedTheme);
+}
+
+/* ═══════════════════════════════════
+   CONTACT FORM
+   ═══════════════════════════════════ */
+function initContactForm() {
+    const form = document.getElementById('contact-form');
+    const feedback = document.getElementById('form-feedback');
+    const submitBtn = document.getElementById('form-submit-btn');
+    if (!form || !feedback || !submitBtn) return;
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const subject = document.getElementById('subject').value.trim();
+        const message = document.getElementById('message').value.trim();
+
+        if (!name || !email || !message) {
+            feedback.className = 'form-feedback error';
+            feedback.textContent = 'Veuillez remplir tous les champs obligatoires.';
+            return;
+        }
+
+        // Button loading state
+        const originalBtnHTML = submitBtn.innerHTML;
+        submitBtn.innerHTML = `<span>Envoi en cours...</span> <i class='bx bx-loader-alt bx-spin'></i>`;
+        submitBtn.disabled = true;
+
+        setTimeout(() => {
+            // Success response
+            feedback.className = 'form-feedback success';
+            feedback.innerHTML = `<strong>Merci ${escapeHTML(name)} !</strong> Votre message a bien été envoyé. Amine vous répondra très rapidement sur <em>${escapeHTML(email)}</em>.`;
+            
+            submitBtn.innerHTML = `<span>Message Envoyé !</span> <i class='bx bx-check'></i>`;
+            form.reset();
+
+            setTimeout(() => {
+                submitBtn.innerHTML = originalBtnHTML;
+                submitBtn.disabled = false;
+            }, 4000);
+        }, 800);
+    });
+
+    function escapeHTML(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+    }
 }

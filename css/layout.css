@@ -479,6 +479,18 @@
     .mouse-glow { display: none; }
 }
 
+@media (max-width: 992px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .certifications-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-wrapper { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+    .certifications-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .btn-cv-nav span { display: none; }
+}
+
 @media (max-width: 480px) {
     .footer-grid { grid-template-columns: 1fr; }
 }

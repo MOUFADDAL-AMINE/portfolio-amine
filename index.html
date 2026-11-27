@@ -33,15 +33,28 @@
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#snapshot">About</a></li>
+                <li><a href="#services">Services</a></li>
                 <li><a href="#stack">Stack</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#journey">Journey</a></li>
+                <li><a href="#certifications">Atouts</a></li>
                 <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
             </ul>
         </nav>
-        <button class="menu-toggle" id="menu-toggle" aria-label="Menu">
-            <span></span><span></span><span></span>
-        </button>
+        <div class="header-actions">
+            <div class="theme-switcher" id="theme-switcher" title="Changer la couleur d'accent">
+                <button class="theme-dot theme-dot--red active" data-color="red" aria-label="Rouge"></button>
+                <button class="theme-dot theme-dot--green" data-color="green" aria-label="Vert"></button>
+                <button class="theme-dot theme-dot--cyan" data-color="cyan" aria-label="Cyan"></button>
+                <button class="theme-dot theme-dot--purple" data-color="purple" aria-label="Violet"></button>
+            </div>
+            <a href="CV_Amine_Moufaddal.pdf" download="CV_Amine_Moufaddal.pdf" class="btn btn--sm btn--outline btn-cv-nav" title="Télécharger le CV">
+                <i class='bx bx-download'></i> <span>CV</span>
+            </a>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
     </header>
 
     <main>
@@ -56,6 +69,7 @@
             <p class="hero-desc hero-reveal" style="--i:3">Passionate about building fast, scalable<br>web applications.</p>
             <div class="hero-actions hero-reveal" style="--i:4">
                 <a href="#projects" class="btn btn--primary">View Projects <i class='bx bx-right-arrow-alt btn-arrow'></i></a>
+                <a href="CV_Amine_Moufaddal.pdf" download="CV_Amine_Moufaddal.pdf" class="btn btn--outline"><i class='bx bx-download'></i> Télécharger CV</a>
                 <a href="#contact" class="btn btn--outline">Let's Talk</a>
             </div>
             <div class="hero-socials hero-reveal" style="--i:5">
@@ -97,6 +111,55 @@
             </div>
         </section>
 
+        <!-- ═══════════════ SERVICES ═══════════════ -->
+        <section id="services" class="services reveal">
+            <div class="section-label">SERVICES & EXPERTISE<span class="accent">.</span></div>
+            <h2 class="section-heading">Ce que je peux apporter à vos projets<span class="accent">.</span></h2>
+            <p class="section-desc">Des solutions web modernes et robustes conçues pour allier vitesse, fiabilité et expérience utilisateur fluide.</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class='bx bx-code-alt'></i></div>
+                    <h3>Développement Web Full-Stack</h3>
+                    <p>Conception d'applications web réactives et évolutives de bout en bout, associant un frontend fluide (React.js, Vue.js) à un backend puissant (Laravel, Node.js).</p>
+                    <ul class="service-features">
+                        <li><i class='bx bx-check'></i> Single Page Applications (SPA)</li>
+                        <li><i class='bx bx-check'></i> Architecture moderne & modulaire</li>
+                        <li><i class='bx bx-check'></i> Performance & temps de chargement optimisés</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class='bx bx-server'></i></div>
+                    <h3>APIs RESTful & Bases de Données</h3>
+                    <p>Création d'architectures backend robustes et sécurisées, modélisation de bases relationnelles ou NoSQL et traitement de données volumineuses.</p>
+                    <ul class="service-features">
+                        <li><i class='bx bx-check'></i> Authentification sécurisée (JWT, OAuth2, RBAC)</li>
+                        <li><i class='bx bx-check'></i> Optimisation requêtes MySQL & MongoDB</li>
+                        <li><i class='bx bx-check'></i> Documentation OpenAPI / Swagger</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class='bx bx-layout'></i></div>
+                    <h3>Intégration UI/UX & Responsive</h3>
+                    <p>Transformation de maquettes Figma en interfaces web intuitives, soignées et parfaitement adaptées à tous les formats d'écrans.</p>
+                    <ul class="service-features">
+                        <li><i class='bx bx-check'></i> Intégration pixel-perfect avec Tailwind & CSS3</li>
+                        <li><i class='bx bx-check'></i> Micro-interactions & animations subtiles</li>
+                        <li><i class='bx bx-check'></i> Expérience mobile first fluide</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class='bx bx-cog'></i></div>
+                    <h3>Refonte & Maintenance Applicative</h3>
+                    <p>Évolution de solutions logicielles existantes (ERP, CRM, SaaS), ajout de nouveaux modules métier et optimisation des performances.</p>
+                    <ul class="service-features">
+                        <li><i class='bx bx-check'></i> Audit de code & refactorisation propre</li>
+                        <li><i class='bx bx-check'></i> Extension de modules (comme l'ERP RH)</li>
+                        <li><i class='bx bx-check'></i> Déploiement continu & intégration Git</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
         <!-- ═══════════════ TECH STACK ═══════════════ -->
         <section id="stack" class="stack reveal">
             <div class="section-label">MY TECH STACK</div>
@@ -128,35 +191,138 @@
             </div>
         </section>
 
+        <!-- ═══════════════ CERTIFICATIONS & ATOUTS ═══════════════ -->
+        <section id="certifications" class="certifications reveal">
+            <div class="section-label">MÉTHODES & ATOUTS<span class="accent">.</span></div>
+            <h2 class="section-heading">Standards & Compétences Clés<span class="accent">.</span></h2>
+            <p class="section-desc">Des pratiques rigoureuses acquises lors de mes formations et expériences concrètes.</p>
+            <div class="certifications-grid">
+                <div class="cert-card">
+                    <div class="cert-icon-wrapper"><i class='bx bx-git-branch'></i></div>
+                    <span class="cert-tag">Workflow</span>
+                    <h3>Git & Versioning Avancé</h3>
+                    <p>Gestion collaborative des branches, revues de code, pull requests et intégration continue via GitHub et Vercel.</p>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-icon-wrapper"><i class='bx bx-task'></i></div>
+                    <span class="cert-tag">Méthodologie</span>
+                    <h3>Agile & Gestion Scrum</h3>
+                    <p>Découpage en sprints, organisation Kanban, user stories et livraison itérative de fonctionnalités métier à forte valeur.</p>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-icon-wrapper"><i class='bx bx-shield-quarter'></i></div>
+                    <span class="cert-tag">Sécurité</span>
+                    <h3>Sécurité Web & Contrôle d'accès</h3>
+                    <p>Mise en place de permissions granulaires (RBAC), sécurisation des API (Sanctum/JWT), protection CSRF et validation stricte.</p>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-icon-wrapper"><i class='bx bx-code-curly'></i></div>
+                    <span class="cert-tag">Qualité</span>
+                    <h3>Architecture MVC & Clean Code</h3>
+                    <p>Structuration modulaire du code, respect des principes SOLID, séparation claire des responsabilités et maintenabilité long terme.</p>
+                </div>
+            </div>
+        </section>
+
         <!-- ═══════════════ PROOF OF EXECUTION ═══════════════ -->
         <section class="proof reveal">
             <div class="section-label">PROOF OF EXECUTION<span class="accent">.</span></div>
             <h2 class="section-heading">Real Work. Real Code<span class="accent">.</span></h2>
             <div class="proof-stats">
                 <div class="stat">
-                    <span class="stat-number" data-target="200">0</span><span class="accent">+</span>
-                    <span class="stat-label">Commits</span>
+                    <span class="stat-number" data-target="3">0</span><span class="accent">+</span>
+                    <span class="stat-label">Années d'Études & Pratique</span>
                 </div>
                 <div class="stat">
-                    <span class="stat-number" data-target="10">0</span><span class="accent">+</span>
-                    <span class="stat-label">Projects</span>
+                    <span class="stat-number" data-target="4">0</span><span class="accent">+</span>
+                    <span class="stat-label">Projets Majeurs Conçus</span>
                 </div>
                 <div class="stat">
-                    <span class="stat-number" data-target="90">0</span><span class="accent">%</span>
-                    <span class="stat-label">Continuous Growth</span>
+                    <span class="stat-number" data-target="1">0</span><span class="accent"></span>
+                    <span class="stat-label">Expérience Entreprise (ERP RH)</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-target="100">0</span><span class="accent">%</span>
+                    <span class="stat-label">Rigueur & Clean Code</span>
                 </div>
             </div>
             <a href="https://github.com/MOUFADDAL-AMINE" target="_blank" class="btn btn--primary">View My GitHub <i class='bx bx-right-arrow-alt btn-arrow'></i></a>
         </section>
 
-        <!-- ═══════════════ CTA ═══════════════ -->
-        <section id="contact" class="cta reveal">
-            <div class="section-label cta-label">HAVE AN IDEA?</div>
-            <h2 class="cta-heading">
-                <span class="cta-line" style="--i:0">Let's</span><br>
-                <span class="cta-line" style="--i:1">code it<span class="accent">.</span></span>
-            </h2>
-            <a href="mailto:moufaddalamine26@gmail.com" class="btn btn--primary btn--lg btn--magnetic" id="cta-btn">Start a Project <i class='bx bx-right-arrow-alt btn-arrow'></i></a>
+        <!-- ═══════════════ CONTACT ═══════════════ -->
+        <section id="contact" class="contact-section reveal">
+            <div class="section-label cta-label">CONTACT<span class="accent">.</span></div>
+            <h2 class="section-heading">Discutons de votre prochain projet<span class="accent">.</span></h2>
+            <p class="section-desc">Vous avez une opportunité d'emploi, un projet freelance ou une idée à concrétiser ? Envoyez-moi un message direct.</p>
+            
+            <div class="contact-wrapper">
+                <div class="contact-info-card">
+                    <h3>Parlons-en de vive voix</h3>
+                    <p>Je suis actuellement disponible pour de nouvelles opportunités en développement Full-Stack.</p>
+                    <div class="contact-details">
+                        <div class="contact-detail-item">
+                            <i class='bx bx-envelope'></i>
+                            <div>
+                                <span class="contact-detail-label">Email</span>
+                                <a href="mailto:moufaddalamine26@gmail.com">moufaddalamine26@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-detail-item">
+                            <i class='bx bx-phone'></i>
+                            <div>
+                                <span class="contact-detail-label">Téléphone</span>
+                                <a href="tel:+212663485877">0663485877</a>
+                            </div>
+                        </div>
+                        <div class="contact-detail-item">
+                            <i class='bx bx-map-pin'></i>
+                            <div>
+                                <span class="contact-detail-label">Localisation</span>
+                                <span>Casablanca, Maroc</span>
+                            </div>
+                        </div>
+                        <div class="contact-detail-item">
+                            <i class='bx bx-check-circle'></i>
+                            <div>
+                                <span class="contact-detail-label">Statut</span>
+                                <span class="contact-status"><span class="dot dot--green pulse"></span> Disponible — 2026</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-social-pills">
+                        <a href="https://github.com/MOUFADDAL-AMINE" target="_blank"><i class='bx bxl-github'></i> GitHub</a>
+                        <a href="https://www.linkedin.com/in/amine-moufaddal-0236a4419/" target="_blank"><i class='bx bxl-linkedin'></i> LinkedIn</a>
+                    </div>
+                </div>
+
+                <div class="contact-form-card">
+                    <form id="contact-form" class="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Votre Nom</label>
+                                <input type="text" id="name" name="name" placeholder="Ex: Jean Dupont" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Votre Email</label>
+                                <input type="email" id="email" name="email" placeholder="nom@entreprise.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Type de projet / Sujet</label>
+                            <input type="text" id="subject" name="subject" placeholder="Ex: Offre de poste, Mission Freelance, Application Web..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Décrivez votre besoin, les technologies ou vos objectifs..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--block" id="form-submit-btn">
+                            <span>Envoyer le Message</span>
+                            <i class='bx bx-send'></i>
+                        </button>
+                        <div id="form-feedback" class="form-feedback"></div>
+                    </form>
+                </div>
+            </div>
         </section>
 
     </main>
