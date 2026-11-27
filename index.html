@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amine Moufaddal — Full-Stack Developer</title>
+    <meta name="description" content="Portfolio de Amine Moufaddal, Développeur Full Stack basé à Casablanca. Applications web modernes, rapides et évolutives.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Boxicons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+    <!-- ═══ Background Effects ═══ -->
+    <div class="bg-grid"></div>
+    <div class="mouse-glow" id="mouse-glow"></div>
+
+    <!-- ═══════════════ NAVIGATION ═══════════════ -->
+    <header class="header" id="header">
+        <a href="#" class="logo">amine<span>.</span></a>
+        <nav class="navbar" id="navbar">
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#snapshot">About</a></li>
+                <li><a href="#stack">Stack</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#journey">Journey</a></li>
+                <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+            </ul>
+        </nav>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <main>
+
+        <!-- ═══════════════ HERO ═══════════════ -->
+        <section id="home" class="hero">
+            <div class="hero-badge hero-reveal" style="--i:0">
+                <span class="dot dot--green pulse"></span> Available for work — 2026
+            </div>
+            <h1 class="hero-name hero-reveal" style="--i:1">AMINE MOUFADDAL<span class="accent">.</span></h1>
+            <p class="hero-title hero-reveal" style="--i:2">Full-Stack Developer from Morocco</p>
+            <p class="hero-desc hero-reveal" style="--i:3">Passionate about building fast, scalable<br>web applications.</p>
+            <div class="hero-actions hero-reveal" style="--i:4">
+                <a href="#projects" class="btn btn--primary">View Projects <i class='bx bx-right-arrow-alt btn-arrow'></i></a>
+                <a href="#contact" class="btn btn--outline">Let's Talk</a>
+            </div>
+            <div class="hero-socials hero-reveal" style="--i:5">
+                <a href="https://github.com/MOUFADDAL-AMINE" target="_blank" aria-label="GitHub"><i class='bx bxl-github'></i></a>
+                <a href="https://www.linkedin.com/in/amine-moufaddal-0236a4419/" target="_blank" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
+                <a href="mailto:moufaddalamine26@gmail.com" aria-label="Email"><i class='bx bx-envelope'></i></a>
+            </div>
+            <div class="scroll-indicator hero-reveal" style="--i:6">
+                <span>Scroll</span>
+                <div class="scroll-arrow">
+                    <i class='bx bx-chevron-down'></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════ LIVE SNAPSHOT ═══════════════ -->
+        <section id="snapshot" class="snapshot reveal">
+            <div class="section-label">LIVE SNAPSHOT</div>
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="code-dots">
+                        <span class="code-dot code-dot--red"></span>
+                        <span class="code-dot code-dot--yellow"></span>
+                        <span class="code-dot code-dot--green"></span>
+                    </div>
+                    <span class="code-filename">profile.js</span>
+                    <span class="code-live"><span class="dot dot--green pulse"></span> live</span>
+                </div>
+                <pre class="code-body" id="code-typewriter"><code></code></pre>
+            </div>
+        </section>
+
+        <!-- ═══════════════ CURRENT WORK ═══════════════ -->
+        <section class="current-work reveal">
+            <div class="section-label">CURRENT WORK</div>
+            <div class="current-work-card">
+                <span class="dot dot--green pulse"></span>
+                <span class="current-work-name">Licence Génie Logiciel — ESTEM</span>
+            </div>
+        </section>
+
+        <!-- ═══════════════ TECH STACK ═══════════════ -->
+        <section id="stack" class="stack reveal">
+            <div class="section-label">MY TECH STACK</div>
+            <p class="section-desc">A curated set of technologies I use to build modern,<br>scalable and high-performance web applications.</p>
+            <div class="stack-grid" id="stack-grid">
+                <!-- Generated by JS -->
+            </div>
+        </section>
+
+        <!-- ═══════════════ PROJECTS ═══════════════ -->
+        <section id="projects" class="projects reveal">
+            <div class="section-label">SELECTED WORK</div>
+            <h2 class="section-heading">Things I Built<span class="accent">.</span></h2>
+            <div class="project-filters" id="project-filters">
+                <!-- Generated by JS -->
+            </div>
+            <div class="projects-list" id="projects-list">
+                <!-- Generated by JS -->
+            </div>
+        </section>
+
+        <!-- ═══════════════ JOURNEY ═══════════════ -->
+        <section id="journey" class="journey reveal">
+            <div class="section-label">MY JOURNEY</div>
+            <p class="section-desc">A timeline of my growth, projects<br>and professional work.</p>
+            <div class="timeline" id="timeline">
+                <div class="timeline-progress" id="timeline-progress"></div>
+                <!-- Generated by JS -->
+            </div>
+        </section>
+
+        <!-- ═══════════════ PROOF OF EXECUTION ═══════════════ -->
+        <section class="proof reveal">
+            <div class="section-label">PROOF OF EXECUTION<span class="accent">.</span></div>
+            <h2 class="section-heading">Real Work. Real Code<span class="accent">.</span></h2>
+            <div class="proof-stats">
+                <div class="stat">
+                    <span class="stat-number" data-target="200">0</span><span class="accent">+</span>
+                    <span class="stat-label">Commits</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-target="10">0</span><span class="accent">+</span>
+                    <span class="stat-label">Projects</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-target="90">0</span><span class="accent">%</span>
+                    <span class="stat-label">Continuous Growth</span>
+                </div>
+            </div>
+            <a href="https://github.com/MOUFADDAL-AMINE" target="_blank" class="btn btn--primary">View My GitHub <i class='bx bx-right-arrow-alt btn-arrow'></i></a>
+        </section>
+
+        <!-- ═══════════════ CTA ═══════════════ -->
+        <section id="contact" class="cta reveal">
+            <div class="section-label cta-label">HAVE AN IDEA?</div>
+            <h2 class="cta-heading">
+                <span class="cta-line" style="--i:0">Let's</span><br>
+                <span class="cta-line" style="--i:1">code it<span class="accent">.</span></span>
+            </h2>
+            <a href="mailto:moufaddalamine26@gmail.com" class="btn btn--primary btn--lg btn--magnetic" id="cta-btn">Start a Project <i class='bx bx-right-arrow-alt btn-arrow'></i></a>
+        </section>
+
+    </main>
+
+    <!-- ═══════════════ FOOTER ═══════════════ -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <span class="footer-label">EMAIL</span>
+                <a href="mailto:moufaddalamine26@gmail.com" class="footer-link">moufaddalamine26@gmail.com</a>
+            </div>
+            <div class="footer-col">
+                <span class="footer-label">SOCIALS</span>
+                <a href="https://github.com/MOUFADDAL-AMINE" target="_blank" class="footer-link">GitHub</a>
+                <a href="https://www.linkedin.com/in/amine-moufaddal-0236a4419/" target="_blank" class="footer-link">LinkedIn</a>
+            </div>
+            <div class="footer-col">
+                <span class="footer-label">BASED IN</span>
+                <span>Casablanca, Morocco</span>
+            </div>
+            <div class="footer-col">
+                <span class="footer-label">PHONE</span>
+                <a href="tel:+212663485877" class="footer-link">0663485877</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Amine Moufaddal. All rights reserved.</p>
+            <a href="#home" class="back-to-top"><i class='bx bx-up-arrow-alt'></i></a>
+        </div>
+    </footer>
+
+    <a href="CV_Amine_Moufaddal.pdf" download id="cv-download" style="display:none;"></a>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
