@@ -233,6 +233,7 @@
     font-family: var(--font-mono);
     font-size: 0.95rem;
     transition: all var(--t-normal) var(--ease);
+    max-width: 100%;
 }
 
 .current-work-card:hover {
@@ -657,6 +658,68 @@
     .contact-social-pills {
         flex-wrap: wrap;
         gap: 8px;
+    }
+
+    /* ── Current Work Mobile ── */
+    .current-work-card {
+        padding: 12px 16px;
+        font-size: 0.82rem;
+        max-width: 100%;
+        text-align: center;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .current-work-name {
+        word-break: break-word;
+    }
+
+    /* ── Stack Mobile ── */
+    .stack-grid {
+        gap: 8px;
+    }
+    .stack-item {
+        padding: 8px 14px;
+        font-size: 0.8rem;
+    }
+    .stack-item i {
+        font-size: 1.1rem;
+    }
+
+    /* ── Timeline Mobile ── */
+    .timeline {
+        padding: 0 4px;
+        width: 100%;
+        max-width: 100%;
+    }
+    .timeline-item {
+        padding-left: 28px;
+    }
+    .timeline::before,
+    .timeline-progress {
+        left: 4px;
+    }
+    .timeline-dot {
+        left: -3px;
+    }
+
+    /* ── Footer Mobile ── */
+    .footer {
+        padding: 50px 5% 30px;
+    }
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+    .footer-col,
+    .footer-link,
+    .contact-detail-item a {
+        word-break: break-all;
+        overflow-wrap: anywhere;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
     }
 
     /* ── Burger Menu Animation ── */

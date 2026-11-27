@@ -124,6 +124,9 @@
     line-height: 1.9;
     overflow-x: auto;
     min-height: 220px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-width: 100%;
 }
 
 .code-body code {
